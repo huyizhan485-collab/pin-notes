@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="img-src https://i.pinimg.com">
+  <title>Pin 图记</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="mast"><div class="mark" aria-hidden="true">P<span>·</span></div><h1>Pin 图记</h1></header>
+  <p id="capture-hint" class="notice" hidden></p>
+  <div id="incoming" class="notice" hidden><p id="incoming-label"></p><button type="button" class="minor" id="switch">切换到这张 Pin</button></div>
+  <section class="sheet" aria-labelledby="edit-heading">
+    <div class="section-title"><h2 id="edit-heading">记录灵感</h2><span id="edit-state" class="badge">等待选取</span></div>
+    <div class="empty" id="empty"><b>从一张 Pin 开始</b><p>打开 Pin 详情页，点击工具栏的扩展图标。也可以右键点击 Pin 链接或图片，选择「记录这张 Pin」。</p></div>
+    <form id="form" hidden>
+      <div class="source"><div id="preview" hidden></div><div class="source-copy"><span class="eyebrow">PIN / <span id="pin-id"></span></span><p id="pin-title"></p><a id="source-link" target="_blank" rel="noopener noreferrer">查看原始 Pin ↗</a></div></div>
+      <label for="category">想用在哪里？</label>
+      <input id="category" list="category-options" placeholder="选择用途，或输入新分类" required maxlength="120" autocomplete="off">
+      <datalist id="category-options"></datalist>
+      <div id="category-picks" aria-label="常用分类"></div>
+      <label for="note">为什么喜欢这张 Pin？</label>
+      <textarea id="note" rows="4" required maxlength="10000" placeholder="例如：标题贴着画面左边缘，视线会先落在产品上。"></textarea>
+      <p id="image-hint" class="explanation" hidden></p>
+      <p id="conflict" class="notice" hidden>这条记录刚在别处更新。保留此处的内容继续保存，或重新载入已保存的版本。 <button type="button" class="text-button" id="reload-saved">载入已保存版本</button></p>
+      <button class="primary" type="submit" id="save">保存手记</button>
+      <p class="key-help">编辑时按 Ctrl + Enter（Mac：⌘ + Enter）保存</p>
+      <details class="capture-help"><summary>如何选取另一张 Pin？</summary><p>在 Pin 详情页点击工具栏的扩展图标，或右键点击 Pin 链接或图片，选择「记录这张 Pin」。</p></details>
+    </form>
+  </section>
+  <section class="library" aria-labelledby="library-heading">
+    <div class="section-title"><h2 id="library-heading">我的手记</h2><span class="tally" id="count">0 条</span></div>
+    <label for="entries" class="visually-hidden">选择已保存的手记</label>
+    <select id="entries" disabled><option value="">还没有已保存的手记</option></select>
+    <div class="export-title"><b>导出 ZIP</b><span class="tally" id="export-count">待导出 0 条</span></div>
+    <p class="explanation">下载参考图（如 JPG、PNG）、批注和九宫格。增量导出只收录新增、修改过或上次缺图的手记。</p>
+    <div class="export-actions"><button type="button" id="export-new" class="secondary" disabled>导出增量</button><button type="button" id="export-all" class="minor" disabled>导出全部</button></div>
+    <p id="feedback" role="status" aria-live="polite" hidden></p>
+  </section>
+</main>
+</body>
+</html>
